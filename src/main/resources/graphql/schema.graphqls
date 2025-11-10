@@ -1,0 +1,39 @@
+type Query{
+    listEtudiants : [Etudiant]
+    getEtudiantById(id: ID): Etudiant
+    centres: [Centre]
+    getCentreById(id: ID): Centre
+}
+
+type Mutation{
+    addEtudiant (etudiantDTO : EtudiantDTO): Etudiant
+    updateEtudiant (id: ID,etudiantDTO : EtudiantDTO): Etudiant
+    deleteEtudiant (id: ID): String
+}
+
+enum Genre {
+    Homme,
+    Femme
+}
+
+type Etudiant{
+    id: ID
+    nom: String
+    prenom:String
+    genre: Genre
+    centre:Centre
+}
+
+type Centre{
+    id: ID
+    nom: String
+    adresse: String
+    listEtudiants: [Etudiant]
+}
+
+input EtudiantDTO{
+    nom: String
+    prenom:String
+    genre: String
+    centreId: ID
+}
