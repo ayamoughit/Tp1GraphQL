@@ -9,7 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SubscriptionMapping; // Nouvelle importation
 import org.springframework.stereotype.Controller;
+import reactor.core.publisher.Flux; // Nouvelle importation
 
 import java.util.List;
 
@@ -20,19 +22,11 @@ public class EtudiantCentreController {
     @Autowired
     CentreService centreService;
 
-    @QueryMapping(name = "centres")
-    public List<Centre> centres() {
-        return centreService.centres();
-    }
+    // --- Query Mappings (TP1) ---
 
     @QueryMapping(name = "listEtudiants")
     public List<Etudiant> listEtudiants() {
         return etudiantService.getStudents();
-    }
-
-    @QueryMapping(name = "getCentreById")
-    public Centre getCentreById(@Argument Long id) {
-        return centreService.getCentre(id);
     }
 
     @QueryMapping(name = "getEtudiantById")
@@ -40,18 +34,42 @@ public class EtudiantCentreController {
         return etudiantService.getEtudiant(id);
     }
 
+    @QueryMapping(name = "centres")
+    public List<Centre> centres() {
+        return centreService.centres();
+    }
+
+    @QueryMapping(name = "getCentreById")
+    public Centre getCentreById(@Argument Long id) {
+        // Appelle la méthode corrigée dans CentreService
+        return centreService.getCentreById(id);
+    }
+
+    // --- Mutation Mappings (TP1) ---
     @MutationMapping
     public Etudiant addEtudiant(@Argument EtudiantDTO etudiantDTO) {
         return etudiantService.addEtudiant(etudiantDTO);
     }
 
     @MutationMapping
-    public String suppEtudiant(@Argument Long id) {
-        return etudiantService.deleteEtudiant(id);
+    public Etudiant updateEtudiant(@Argument Long id, @Argument EtudiantDTO etudiantDTO) {
+        return etudiantService.updateEtudiant(id, etudiantDTO);
     }
 
     @MutationMapping
-    public Etudiant updateEtudiant(@Argument Long id, @Argument EtudiantDTO etudiantDTO) {
-        return etudiantService.updateEtudiant(id, etudiantDTO);
+    public String deleteEtudiant(@Argument Long id) {
+        return etudiantService.deleteEtudiant(id);
+    }
+
+    // --- Subscription Mappings (TP2) ---
+
+    @SubscriptionMapping
+    public Flux<Etudiant> etudiantAdded() {
+        return etudiantService.getEtudiantAdded();
+    }
+
+    @SubscriptionMapping("etudiantRemoved")
+    public Flux<String> etudiantRemovedSubscription() {
+        return etudiantService.etudiantRemoved();
     }
 }

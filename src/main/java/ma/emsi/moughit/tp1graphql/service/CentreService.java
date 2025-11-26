@@ -16,7 +16,8 @@ public class CentreService {
         return centreRepository.findAll();
     }
 
-    public Centre getCentre(Long id) {
+    // RENOMMÉE pour correspondre à la QueryMapping du contrôleur
+    public Centre getCentreById(Long id) {
         return centreRepository.findById(id).orElse(null);
     }
 }

@@ -11,17 +11,22 @@ type Mutation{
     deleteEtudiant (id: ID): String
 }
 
-enum Genre {
-    Homme,
-    Femme
+# AJOUT POUR LE TP2: Définition des Subscriptions
+type Subscription{
+    etudiantAdded: Etudiant
+    etudiantRemoved: String
 }
 
 type Etudiant{
     id: ID
     nom: String
-    prenom:String
+    prenom: String
     genre: Genre
-    centre:Centre
+    centre: Centre
+}
+
+enum Genre {
+    Homme, Femme
 }
 
 type Centre{
@@ -31,9 +36,14 @@ type Centre{
     listEtudiants: [Etudiant]
 }
 
-input EtudiantDTO{
+input EtudiantDTO {
     nom: String
-    prenom:String
-    genre: String
+    prenom: String
+    genre: Genre
     centreId: ID
+}
+
+input CentreDTO {
+    nom: String
+    adresse: String
 }
